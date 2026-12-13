@@ -1,0 +1,21 @@
+.prose .rf-plot { margin: 28px 0 32px; }
+.prose .rf-plot img { margin: 0 auto; width: 100%; }
+.rf-plot figcaption { margin-top: 10px; color: var(--muted); font-size: 14px; line-height: 1.75; }
+.prose .rf-data { display: table; font-variant-numeric: tabular-nums; }
+.prose .rf-data :is(th,td) { text-align: right; padding: 9px 12px; }
+.prose .rf-data :first-child:is(th,td) { text-align: left; }
+.prose .rf-data th { white-space: normal; line-height: 1.45; }
+.rf-plot fieldset { margin: 0; padding: 0; min-width: 0; border: 0; }
+.rf-plot legend { font-size: 15px; font-weight: 600; padding: 0; margin-bottom: 6px; }
+.rf-plot label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 16px; padding: 4px 16px 4px 0; min-height: 44px; }
+.rf-plot input { margin: 0; width: 17px; height: 17px; accent-color: var(--blue); }
+.rf-plot label:has(:checked) { color: var(--blue); font-weight: 600; }
+.rf-plot fieldset:has(input:checked) img { display: none; }
+.rf-plot fieldset:has(#gap3:checked) .gap3,
+.rf-plot fieldset:has(#gap5:checked) .gap5,
+.rf-plot fieldset:has(#gap7:checked) .gap7 { display: block; }
+@media (max-width: 540px) {
+  .prose .rf-data { font-size: 14px; line-height: 1.7; }
+  .prose .rf-data :is(th,td) { padding: 8px 4px; }
+  .rf-plot label { padding-right: 10px; }
+}

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 355" width="560" height="355" font-family="Segoe UI, Microsoft JhengHei, sans-serif"><title>7 mm 的接受功率峰半高全寬</title><rect width="560" height="355" fill="#f6f9fb"/><text x="14" y="28" font-size="17" fill="#152f3a" text-anchor="start" font-weight="650">接受功率（%）</text>
+<path d="M52.00 291.00 L532.00 291.00" fill="none" stroke="#d5e2e9" stroke-width="1" />
+<text x="42" y="297" font-size="16" fill="#45606d" text-anchor="end" font-weight="400">0</text>
+<path d="M52.00 231.00 L532.00 231.00" fill="none" stroke="#d5e2e9" stroke-width="1" />
+<text x="42" y="237" font-size="16" fill="#45606d" text-anchor="end" font-weight="400">25</text>
+<path d="M52.00 171.00 L532.00 171.00" fill="none" stroke="#d5e2e9" stroke-width="1" />
+<text x="42" y="177" font-size="16" fill="#45606d" text-anchor="end" font-weight="400">50</text>
+<path d="M52.00 111.00 L532.00 111.00" fill="none" stroke="#d5e2e9" stroke-width="1" />
+<text x="42" y="117" font-size="16" fill="#45606d" text-anchor="end" font-weight="400">75</text>
+<path d="M52.00 51.00 L532.00 51.00" fill="none" stroke="#d5e2e9" stroke-width="1" />
+<text x="42" y="57" font-size="16" fill="#45606d" text-anchor="end" font-weight="400">100</text>
+<path d="M52.00 51.00 L52.00 291.00" fill="none" stroke="#d5e2e9" stroke-width="1" />
+<text x="52" y="316" font-size="16" fill="#45606d" text-anchor="middle" font-weight="400">115.6</text>
+<path d="M172.00 51.00 L172.00 291.00" fill="none" stroke="#d5e2e9" stroke-width="1" />
+<text x="172" y="316" font-size="16" fill="#45606d" text-anchor="middle" font-weight="400">115.8</text>
+<path d="M292.00 51.00 L292.00 291.00" fill="none" stroke="#d5e2e9" stroke-width="1" />
+<text x="292" y="316" font-size="16" fill="#45606d" text-anchor="middle" font-weight="400">116.0</text>
+<path d="M412.00 51.00 L412.00 291.00" fill="none" stroke="#d5e2e9" stroke-width="1" />
+<text x="412" y="316" font-size="16" fill="#45606d" text-anchor="middle" font-weight="400">116.2</text>
+<path d="M532.00 51.00 L532.00 291.00" fill="none" stroke="#d5e2e9" stroke-width="1" />
+<text x="532" y="316" font-size="16" fill="#45606d" text-anchor="middle" font-weight="400">116.4</text>
+<text x="292" y="342" font-size="16" fill="#45606d" text-anchor="middle" font-weight="400">頻率（MHz）</text>
+<text x="530" y="28" font-size="18" fill="#5148a0" text-anchor="end" font-weight="650">7 mm    /    QL ≈ 711</text>
+<rect x="203.97" y="51" width="97.89" height="240" fill="#5148a0" opacity=".07"/>
+<polyline points="52.00,283.61 58.00,283.27 64.00,282.89 70.00,282.47 76.00,282.02 82.00,281.52 88.00,280.98 94.00,280.37 100.00,279.71 106.00,278.97 112.00,278.15 118.00,277.23 124.00,276.20 130.00,275.04 136.00,273.73 142.00,272.25 148.00,270.57 154.00,268.65 160.00,266.45 166.00,263.92 172.00,261.01 178.00,257.64 184.00,253.73 190.00,249.20 196.00,243.97 202.00,237.94 208.00,231.07 214.00,223.37 220.00,214.95 226.00,206.11 232.00,197.39 238.00,189.57 244.00,183.60 250.00,180.38 256.00,180.45 262.00,183.81 268.00,189.88 274.00,197.74 280.00,206.47 286.00,215.28 292.00,223.65 298.00,231.31 304.00,238.13 310.00,244.11 316.00,249.30 322.00,253.79 328.00,257.67 334.00,261.02 340.00,263.92 346.00,266.43 352.00,268.62 358.00,270.53 364.00,272.21 370.00,273.68 376.00,274.98 382.00,276.14 388.00,277.16 394.00,278.08 400.00,278.90 406.00,279.64 412.00,280.31 418.00,280.91 424.00,281.46 430.00,281.95 436.00,282.41 442.00,282.82 448.00,283.20 454.00,283.55 460.00,283.87 466.00,284.17 472.00,284.44 478.00,284.69 484.00,284.93 490.00,285.15 496.00,285.35 502.00,285.54 508.00,285.71 514.00,285.88 520.00,286.03 526.00,286.18 532.00,286.32" fill="none" stroke="#5148a0" stroke-linejoin="round" stroke-width="3"/>
+<circle cx="250.00" cy="180.38" r="5" fill="#5148a0" stroke="white" stroke-width="1.5"/>
+<path d="M203.97 235.69 L203.97 291.00" fill="none" stroke="#5148a0" stroke-width="1.4" stroke-dasharray="4 4"/>
+<circle cx="203.97" cy="235.69" r="5" fill="#5148a0" stroke="white" stroke-width="1.5"/>
+<path d="M301.86 235.69 L301.86 291.00" fill="none" stroke="#5148a0" stroke-width="1.4" stroke-dasharray="4 4"/>
+<circle cx="301.86" cy="235.69" r="5" fill="#5148a0" stroke="white" stroke-width="1.5"/>
+<path d="M203.97 235.69 L301.86 235.69" fill="none" stroke="#5148a0" stroke-width="2" />
+<text x="252.911" y="257.688" font-size="17" fill="#5148a0" text-anchor="middle" font-weight="650">163 kHz</text>
+<text x="524" y="229.688" font-size="16" fill="#5148a0" text-anchor="end" font-weight="650">½ 峰值 23.05%</text>
+<path d="M307.86 235.69 L524.00 235.69" fill="none" stroke="#5148a0" stroke-width="1" stroke-dasharray="4 4"/></svg>

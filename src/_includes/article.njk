@@ -7,7 +7,7 @@ layout: base.njk
   <p class="eyebrow">{{ topic.english }}</p>
   <h1>{{ title }}</h1>
   <p class="post-description">{{ description }}</p>
-  <div class="post-meta"><span>jimjcy</span><time datetime="{{ page.date | dateText }}">{{ dateLabel or '發布' }} {{ page.date | dateText }}</time><span>{{ content | readTime }} 分鐘閱讀</span>{% if updated %}<span>更新 {{ updated | dateText }}</span>{% endif %}</div>
+  <div class="post-meta"><span>jimjcy</span><time datetime="{{ page.date | dateText }}">{{ dateLabel or '發布' }} {{ page.date | dateText }}</time><span>{{ content | readTime }} 分鐘閱讀</span>{% if updated %}<span>更新 {{ updated | dateText }}</span>{% endif %}{% if site.goatCounter.code and site.goatCounter.showArticleVisits %}<span data-article-visits hidden></span>{% endif %}</div>
   <div class="article-tags">{% for tag in tags %}<a href="{{ '/articles/' | url }}?q={{ tag | urlencode }}">#{{ tag }}</a>{% endfor %}</div>
 </header>
 {% if cover %}<figure class="post-cover"><picture>{% set mobileCover = cover | coverVariant('small') %}{% if mobileCover != cover %}<source media="(max-width: 800px)" srcset="{{ mobileCover | url }}" type="image/webp">{% endif %}<img src="{{ cover | url }}" alt="{{ coverAlt }}" decoding="async" fetchpriority="high"></picture><figcaption>主題概念圖，非真實資料或產品照片。</figcaption></figure>{% endif %}

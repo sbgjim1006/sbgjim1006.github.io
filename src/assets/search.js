@@ -9,61 +9,49 @@
   const category = form.elements.category;
   let entries = [];
   const normalized = text => String(text).normalize('NFKC').toLocaleLowerCase();
-  const node = (tag, text, className) => {
-    const element = document.createElement(tag);
-    if (text !== undefined) element.textContent = text;
-    if (className) element.className = className;
-    return element;
-  };
+  const empty = document.createElement('div');
+  empty.className = 'empty-state';
+  const heading = document.createElement('h3');
+  heading.textContent = '還沒找到符合的文章';
+  const suggestion = document.createElement('p');
+  suggestion.textContent = '試試其他關鍵字，或選擇所有分類。';
+  empty.append(heading, suggestion);
   function render() {
     const terms = normalized(query.value).trim().split(/\s+/).filter(Boolean);
-    const matches = entries.filter(entry => (!category.value || category.value === entry.category)
-      && terms.every(term => normalized([entry.title, entry.description, entry.text, ...entry.tags].join(' ')).includes(term)));
-    status.textContent = `找到 ${matches.length} 篇文章`;
-    const list = node('div', undefined, 'article-list');
-    for (const entry of matches) {
-      const row = node('article', undefined, 'article-row');
-      const meta = node('div', undefined, 'article-meta');
-      const date = node('time', `發布 ${entry.date}`); date.dateTime = entry.date;
-      meta.append(node('span', entry.categoryName), date);
-      const body = node('div', undefined, 'article-body');
-      const heading = node('h3');
-      const link = node('a', entry.title); link.href = entry.url; heading.append(link);
-      const tags = node('div', undefined, 'article-tags');
-      entry.tags.forEach(tag => tags.append(node('span', '#' + tag)));
-      body.append(heading, node('p', entry.description), tags);
-      const side = node('div', undefined, 'article-side');
-      if (entry.cover) {
-        const thumb = node('a', undefined, 'article-thumb');
-        thumb.href = entry.url;
-        thumb.setAttribute('aria-label', `閱讀：${entry.title}`);
-        const img = document.createElement('img');
-        img.src = entry.coverThumb || entry.cover;
-        img.alt = entry.coverAlt || '';
-        img.loading = 'lazy';
-        img.decoding = 'async';
-        img.width = 480;
-        img.height = 270;
-        thumb.append(img);
-        side.append(thumb);
+    let matches = 0;
+    for (const entry of entries) {
+      const show = (!category.value || category.value === entry.category)
+        && terms.every(term => entry.text.includes(term));
+      if (show) matches++;
+      if (show !== entry.visible) {
+        entry.row.style.display = show ? '' : 'none';
+        entry.visible = show;
       }
-      row.append(meta, body, side); list.append(row);
     }
-    if (!matches.length) {
-      const empty = node('div', undefined, 'empty-state');
-      empty.append(node('h3', '還沒找到符合的文章'), node('p', '試試其他關鍵字，或選擇所有分類。'));
-      output.replaceChildren(empty);
-    } else output.replaceChildren(list);
+    status.textContent = `找到 ${matches} 篇文章`;
+    if (matches) empty.remove();
+    else if (!empty.isConnected) output.append(empty);
     const params = new URLSearchParams();
     if (query.value.trim()) params.set('q', query.value.trim());
     if (category.value) params.set('category', category.value);
-    history.replaceState(null, '', location.pathname + (params.size ? '?' + params : ''));
+    const search = params.size ? '?' + params : '';
+    if (location.search !== search) history.replaceState(null, '', location.pathname + search);
   }
   fetch(form.dataset.searchIndex).then(response => {
     if (!response.ok) throw new Error('Search index unavailable');
     return response.json();
   }).then(data => {
-    entries = data;
+    // Keep Eleventy's rendered cards (including date labels and reading time).
+    // Match by URL so a stale cached search index cannot filter the wrong row.
+    const byUrl = new Map(data.map(entry => [entry.url, entry]));
+    const rows = output.querySelectorAll('.article-row');
+    if (rows.length !== byUrl.size) throw new Error('Search index out of date');
+    entries = Array.from(rows, row => {
+      const entry = byUrl.get(row.querySelector('h3 a').getAttribute('href'));
+      if (!entry) throw new Error('Search index out of date');
+      const text = normalized([entry.title, entry.description, entry.text, ...entry.tags].join(' '));
+      return { row, visible: true, category: entry.category, text };
+    });
     const params = new URLSearchParams(location.search);
     query.value = params.get('q') || '';
     category.value = params.get('category') || '';
@@ -75,6 +63,6 @@
     form.addEventListener('submit', event => { event.preventDefault(); render(); });
     form.addEventListener('input', render);
     form.addEventListener('reset', () => { query.value = ''; category.value = ''; render(); });
-    render();
+    if (query.value || category.value) render();
   }).catch(() => { status.textContent = '搜尋暫時無法載入，下方仍可瀏覽所有文章。'; });
 })();

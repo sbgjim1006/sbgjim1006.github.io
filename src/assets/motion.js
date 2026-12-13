@@ -33,9 +33,9 @@
     seen.add(element);
     if (!enabled() || document.hidden || typeof element.animate !== 'function') return;
     const animation = element.animate([
-      { opacity: 0.25, transform: 'translateY(14px)' },
+      { opacity: 0.8, transform: 'translateY(5px)' },
       { opacity: 1, transform: 'translateY(0)' }
-    ], { duration: 620, delay, fill: 'backwards', easing: 'cubic-bezier(.22, 1, .36, 1)' });
+    ], { duration: 180, delay, fill: 'backwards', easing: 'cubic-bezier(.22, 1, .36, 1)' });
     activeAnimations.add(animation);
     animation.onfinish = animation.oncancel = () => activeAnimations.delete(animation);
   }
@@ -61,7 +61,7 @@
   syncMotion();
 
   document.querySelectorAll('.hero > div > *, .science-figure, .page-intro > *')
-    .forEach((element, index) => enter(element, Math.min(index * 65, 260)));
+    .forEach((element, index) => enter(element, Math.min(index * 15, 60)));
 
   if ('IntersectionObserver' in window) {
     const reveal = new IntersectionObserver(entries => {
