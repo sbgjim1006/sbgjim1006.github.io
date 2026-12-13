@@ -23,7 +23,7 @@
     image.onload = () => { slot.style.visibility = ''; };
     image.onerror = () => {
       if (slot.hasAttribute('data-site-visits')) {
-        slot.textContent = '全站累計瀏覽暫時無法顯示';
+        slot.textContent = '全站瀏覽次數暫時無法顯示';
         slot.style.visibility = '';
       } else {
         slot.hidden = true;
@@ -38,10 +38,10 @@
     document.removeEventListener('visibilitychange', recordPage);
 
     // The homepage image itself records a hit. Use the same key on every other page.
-    const total = badge('/site-total', 'total', '全站累計瀏覽');
+    const total = badge('/site-total', 'today-total', '全站瀏覽 今日 / 累計');
     const home = document.querySelector('[data-site-visits]');
     if (home) {
-      display(home, total, '全站累計瀏覽次數');
+      display(home, total, '全站今日與累計瀏覽次數');
     } else {
       fetch(total, {
         mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer',
