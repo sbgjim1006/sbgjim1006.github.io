@@ -2,7 +2,7 @@
   "name": "jimjcy",
   "url": "https://sbgjim1006.github.io",
   "basePath": "/",
-  "goatCounter": { "code": "", "showArticleVisits": false },
+  "articleHits": true,
   "description": "從離子阱研究到半導體工程，記錄量子計算、先進封裝 SI/PI，以及工作與生活。",
   "repository": "https://github.com/sbgjim1006/sbgjim1006.github.io",
   "socials": [

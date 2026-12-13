@@ -40,11 +40,11 @@
 
 後續修改正式文章與正式圖片；草稿可以留在本機備份。
 
-## 選用的造訪統計
+## 文章瀏覽次數
 
-`src/_data/site.json` 的 `goatCounter.code` 預設留空，網站不會連線到統計服務。要啟用時填入自己在 GoatCounter 註冊的公開站台代號，勿填密碼或 API 金鑰。重新建置並發布後，僅正式網域上的共用版型頁面會在前景記錄造訪，排除 404、獨立試算工具及開啟 DNT 或 GPC 的瀏覽器。請在啟用前確認訪客告知內容。統計服務會收到頁面路徑、連線 IP 及瀏覽器請求資訊，本站程式不附上查詢字串或來源網址。
+`src/_data/site.json` 的 `articleHits` 控制所有文章的 [Hits.sh](https://github.com/silentsoft/hits) 計數器。改成 `false` 並重新發布即可停用。新文章自動顯示今日與累計次數，換網址會分開計算。
 
-若要公開每篇文章的累計造訪次數，另開啟 GoatCounter 的 [Allow adding visitor counts on your website](https://www.goatcounter.com/help/visitor-counter)，並把 `showArticleVisits` 設為 `true`。服務端開放查詢後，其他路徑的計數也可能被查詢。數字最多快取四小時，查詢失敗時隱藏。預設按[造訪工作階段](https://www.goatcounter.com/help/sessions)計算，同一訪客重新整理不一定增加，無法精確辨識自然人或補回啟用前的流量。
+正式站的文章頁首次在前景顯示時，瀏覽器向 Hits.sh 請求一張包含兩個數字的圖片，只用正式網域和文章路徑識別文章，不附查詢字串、頁內錨點或來源網址。排除本機預覽、嵌入頁與啟用 GPC 或 DNT 的瀏覽器。重新整理可能重複計次，阻擋外部圖片則可能漏計。今日的分界由服務端決定。載入失敗時隱藏計數器。[服務隱私說明](https://hits.sh/privacy/)
 
 ## 換電腦或重新安裝
 
