@@ -1,39 +1,64 @@
 (() => {
   'use strict';
   const { origin } = document.currentScript.dataset;
-  const slot = document.querySelector('[data-article-visits]');
-  const canonical = document.querySelector('link[rel="canonical"]');
-  if (!slot || !canonical || location.origin !== origin || window.self !== window.top ||
+  if (location.origin !== origin || window.self !== window.top ||
       navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
 
-  const article = new URL(canonical.href);
-  if (article.origin !== origin) return;
-
-  function showCounter() {
-    if (document.visibilityState !== 'visible') return;
-    document.removeEventListener('visibilitychange', showCounter);
-
-    // One badge request records one hit and returns both counts.
-    const path = article.pathname.replace(/\/$/, '');
-    const badge = new URL(`https://hits.sh/${article.host}${path}.svg`);
-    badge.search = new URLSearchParams({
-      view: 'today-total', label: '今日 / 累計', style: 'flat-square',
-      labelColor: '556366', color: 'edf2fa'
+  function badge(path, view, label) {
+    const url = new URL(`https://hits.sh/${location.host}${path}.svg`);
+    url.search = new URLSearchParams({
+      view, label, style: 'flat-square', labelColor: '556366', color: 'edf2fa'
     });
+    return url.href;
+  }
 
+  function display(slot, url, alt) {
     const image = new Image();
-    image.alt = '今日與累計瀏覽次數';
+    image.alt = alt;
     image.referrerPolicy = 'no-referrer';
     image.fetchPriority = 'low';
     image.decoding = 'async';
     slot.style.visibility = 'hidden';
     slot.hidden = false;
     image.onload = () => { slot.style.visibility = ''; };
-    image.onerror = () => { slot.hidden = true; };
+    image.onerror = () => {
+      if (slot.hasAttribute('data-site-visits')) {
+        slot.textContent = '全站累計瀏覽暫時無法顯示';
+        slot.style.visibility = '';
+      } else {
+        slot.hidden = true;
+      }
+    };
     slot.append(image);
-    image.src = badge.href;
+    image.src = url;
   }
 
-  if (document.visibilityState === 'visible') showCounter();
-  else document.addEventListener('visibilitychange', showCounter);
+  function recordPage() {
+    if (document.visibilityState !== 'visible') return;
+    document.removeEventListener('visibilitychange', recordPage);
+
+    // The homepage image itself records a hit. Use the same key on every other page.
+    const total = badge('/site-total', 'total', '全站累計瀏覽');
+    const home = document.querySelector('[data-site-visits]');
+    if (home) {
+      display(home, total, '全站累計瀏覽次數');
+    } else {
+      fetch(total, {
+        mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer',
+        cache: 'no-store', priority: 'low', keepalive: true
+      }).catch(() => {});
+    }
+
+    // Preserve the existing per-article counter independently of the site total.
+    const article = document.querySelector('[data-article-visits]');
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (!article || !canonical) return;
+    const url = new URL(canonical.href);
+    if (url.origin !== origin) return;
+    const path = url.pathname.replace(/\/$/, '');
+    display(article, badge(path, 'today-total', '今日 / 累計'), '今日與累計瀏覽次數');
+  }
+
+  if (document.visibilityState === 'visible') recordPage();
+  else document.addEventListener('visibilitychange', recordPage);
 })();

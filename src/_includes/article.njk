@@ -14,7 +14,6 @@ layout: base.njk
     {% if updated %}<span>更新 {{ updated | dateText }}</span>{% endif %}
     {% if site.articleHits %}
     <span data-article-visits hidden title="今日與累計瀏覽次數，由 Hits.sh 計算，重新整理可能重複計次">瀏覽</span>
-    <script defer src="{{ '/assets/visits.js' | url }}?v=2" data-origin="{{ site.url | escape }}"></script>
     {% endif %}
   </div>
   <div class="article-tags">{% for tag in tags %}<a href="{{ '/articles/' | url }}?q={{ tag | urlencode }}">#{{ tag }}</a>{% endfor %}</div>
