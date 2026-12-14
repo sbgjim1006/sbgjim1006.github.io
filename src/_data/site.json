@@ -3,6 +3,12 @@
   "url": "https://sbgjim1006.github.io",
   "basePath": "/",
   "articleHits": true,
+  "giscus": {
+    "repo": "sbgjim1006/sbgjim1006.github.io",
+    "repoId": "R_kgDOU89H0w",
+    "category": "Announcements",
+    "categoryId": "DIC_kwDOU89H084DNZ4i"
+  },
   "description": "從離子阱研究到半導體工程，記錄量子計算、先進封裝 SI/PI，以及工作與生活。",
   "repository": "https://github.com/sbgjim1006/sbgjim1006.github.io",
   "socials": [

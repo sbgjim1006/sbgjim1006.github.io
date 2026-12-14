@@ -329,6 +329,14 @@ html:not(.motion-enabled) * { transition: none !important; }
 .prose .tier.t3 { color: #7c3aed; }
 .prose .tier.t4 { color: var(--muted); }
 .post-end { display: flex; justify-content: space-between; gap: 25px; flex-wrap: wrap; border-top: 1px solid var(--line); margin-top: 40px; padding-top: 24px; font-size: 14px; }
+.comments-link { color: var(--blue); }
+.post-comments { margin-top: 38px; border-top: 1px solid var(--line); padding-top: 24px; scroll-margin-top: 24px; }
+.prose .post-comments h2 { margin: 0 0 8px; font-size: 24px; }
+.prose .post-comments p { color: var(--muted); font-size: 15px; line-height: 1.8; margin-bottom: 18px; }
+.post-comments a { color: var(--blue); }
+.post-comments .giscus[hidden] { display: none; }
+.post-comments .giscus { min-width: 0; font-size: 15px; line-height: 1.6; }
+@media print { .comments-link, .post-comments { display: none; } }
 .related-section { padding-bottom: 60px; }
 .search-form { display: flex; align-items: end; gap: 18px; padding: 25px; background: #f0f3f6; }
 .article-filters[hidden] { display: none; }

@@ -12,6 +12,7 @@ layout: base.njk
     <time datetime="{{ page.date | dateText }}">{{ dateLabel or '發布' }} {{ page.date | dateText }}</time>
     <span>{{ content | readTime }} 分鐘閱讀</span>
     {% if updated %}<span>更新 {{ updated | dateText }}</span>{% endif %}
+    {% if site.giscus and comments != false %}<a class="comments-link" href="#comments">前往留言</a>{% endif %}
     {% if site.articleHits %}
     <span data-article-visits hidden title="今日與累計瀏覽次數，由 Hits.sh 計算，重新整理可能重複計次">瀏覽</span>
     {% endif %}
@@ -25,6 +26,7 @@ layout: base.njk
     {% if sourceNote %}<p class="source-note">{{ sourceNote }}</p>{% endif %}
     {{ content | safe }}
     <div class="post-end"><span>— jimjcy</span><a href="{{ topic.path | url }}">回到{{ topic.name }}</a></div>
+    {% if site.giscus and comments != false %}{% include 'comments.njk' %}{% endif %}
   </article>
 </div>
 {% set articleList = collections.articles | inTopic(category) | exceptArticle(slug) | latest(4) %}

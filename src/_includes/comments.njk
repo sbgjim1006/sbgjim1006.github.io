@@ -1,0 +1,13 @@
+<section class="post-comments" id="comments" aria-labelledby="comments-heading">
+  <h2 id="comments-heading">文章留言</h2>
+  <p>登入 GitHub 即可留言、回覆或按表情。留言會公開顯示在這裡和 <a href="{{ site.repository }}/discussions" rel="noopener noreferrer">GitHub Discussions</a>。</p>
+  <div class="giscus" id="article-discussion"></div>
+  <p data-comments-status role="status" hidden></p>
+  <noscript><p>請啟用 JavaScript 載入留言區。</p></noscript>
+  <script defer src="{{ '/assets/comments.js' | url }}"
+    data-origin="{{ site.url | escape }}"
+    data-repo="{{ site.giscus.repo | escape }}"
+    data-repo-id="{{ site.giscus.repoId | escape }}"
+    data-category="{{ site.giscus.category | escape }}"
+    data-category-id="{{ site.giscus.categoryId | escape }}"></script>
+</section>

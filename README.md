@@ -48,6 +48,12 @@
 
 `src/assets/visits.js` 在頁面首次於前景顯示時執行，排除本機預覽、嵌入頁、GPC 與 DNT。全站記數只使用共同網址，單篇另用文章路徑。兩者都不附搜尋字串、來源網址、錨點或試算內容。攔截請求可能漏計。[服務隱私說明](https://hits.sh/privacy/)
 
+## 文章留言
+
+使用 [Giscus](https://giscus.app/zh-TW) 和 [GitHub Discussions](https://github.com/sbgjim1006/sbgjim1006.github.io/discussions) 的 Announcements 分類。每篇文章以網址路徑嚴格比對，首次留言或表情反應才建立討論。請保留已發文的 slug，避免原有討論找不到對應文章。
+
+留言只在正式站載入。單篇可在 front matter 設定 `comments: false` 關閉。更換網域時同步更新 `src/_data/site.json` 的 `url` 和儲存庫根目錄的 `giscus.json`。管理留言請使用 GitHub Discussions。
+
 ## 換電腦或重新安裝
 
 安裝 Node.js 24 與 Git，登入有權限的 GitHub 帳號，下載儲存庫後執行 `npm ci`，即可使用上述兩個入口。

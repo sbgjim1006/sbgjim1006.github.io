@@ -7,7 +7,7 @@ const root = path.resolve(__dirname, '..');
 // Publish website sources and their maintenance files, not unrelated local notes.
 const scope = [
   'src', 'tools', 'templates', '.github', 'eleventy.config.cjs',
-  'package.json', 'package-lock.json', '.gitignore', '.gitattributes',
+  'package.json', 'package-lock.json', '.gitignore', '.gitattributes', 'giscus.json',
   'README.md', '文章更新教學.md', '發布網站.cmd', '預覽網站.cmd'
 ];
 
